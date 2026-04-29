@@ -1,0 +1,312 @@
+name,stock_quantity,price,cost_price,category,barcode,unit
+Coca Cola 600ml,100,40,32,Beverages,8901234567890,bottle
+Lays Classic 52g,150,20,16,Snacks,8901234567891,pack
+Amul Milk 500ml,80,28,24,Dairy,8901234567892,pack
+Parle-G Biscuits 800g,200,40,35,Biscuits,8901234567893,pack
+Maggi 2-Minute Noodles,150,12,10,Groceries,8901234567894,pack
+Tata Salt 1kg,120,22,18,Groceries,8901234567895,pack
+Fortune Sunflower Oil 1L,60,185,165,Groceries,8901234567896,bottle
+Britannia Bread,90,35,30,Bakery,8901234567897,pack
+Colgate Toothpaste 200g,75,95,80,Personal Care,8901234567898,pack
+Dove Soap 125g,110,45,38,Personal Care,8901234567899,pack
+Surf Excel 1kg,50,180,155,Household,8901234567900,pack
+Good Day Cookies,130,30,25,Biscuits,8901234567901,pack
+Pepsi 600ml,95,40,32,Beverages,8901234567902,bottle
+Kurkure Masala Munch,140,20,16,Snacks,8901234567903,pack
+Amul Butter 500g,80,245,220,Dairy,8901234567904,pack
+Horlicks 500g,70,220,190,Groceries,8901234567905,pack
+Dabur Real Juice 1L,85,110,90,Beverages,8901234567906,bottle
+Cadbury Dairy Milk 100g,160,60,50,Confectionery,8901234567907,bar
+Lux Soap 125g,120,35,30,Personal Care,8901234567908,pack
+Ariel Matic Powder 1kg,55,210,180,Household,8901234567909,pack
+Nestle Nescafe Classic 100g,90,275,240,Groceries,8901234567910,pack
+Bournvita 500g,65,200,170,Groceries,8901234567911,pack
+Head & Shoulders Shampoo 180ml,100,120,95,Personal Care,8901234567912,bottle
+Red Bull Energy Drink 250ml,40,120,95,Beverages,8901234567913,can
+Dettol Handwash 200ml,70,90,75,Personal Care,8901234567914,bottle
+Kellogg's Corn Flakes 750g,45,320,280,Groceries,8901234567915,box
+Amul Cheese Slices 200g,50,140,120,Dairy,8901234567916,pack
+Tata Tea Gold 500g,80,210,180,Groceries,8901234567917,pack
+Oreo Cookies 200g,140,50,42,Biscuits,8901234567918,pack
+Nivea Cream 150ml,60,160,130,Personal Care,8901234567919,tube
+Munch Chocolate 45g,180,30,25,Confectionery,8901234567920,bar
+Saffola Gold Oil 1L,55,210,185,Groceries,8901234567921,bottle
+Sprite 600ml,90,40,32,Beverages,8901234567922,bottle
+Lifebuoy Soap 125g,110,38,32,Personal Care,8901234567923,pack
+Sunsilk Shampoo 180ml,95,110,90,Personal Care,8901234567924,bottle
+Amul Paneer 200g,40,120,100,Dairy,8901234567925,pack
+Parle Krackjack 200g,150,35,28,Biscuits,8901234567926,pack
+Dabur Honey 500g,60,180,150,Groceries,8901234567927,bottle
+Cinthol Soap 125g,100,42,35,Personal Care,8901234567928,pack
+Lipton Green Tea 50 Bags,70,140,115,Groceries,8901234567929,pack
+Perk Chocolate 20g,170,20,16,Confectionery,8901234567930,bar
+MTR Rava 500g,120,60,50,Groceries,8901234567931,pack
+Dove Shampoo 180ml,85,120,95,Personal Care,8901234567932,bottle
+Bingo Mad Angles 60g,160,25,20,Snacks,8901234567933,pack
+Nestle Milkmaid 400g,90,160,140,Groceries,8901234567934,can
+Clinic Plus Shampoo 180ml,90,115,92,Personal Care,8901234567935,bottle
+Amul Ghee 1L,35,520,460,Dairy,8901234567936,bottle
+Hide & Seek Cookies 100g,130,40,33,Biscuits,8901234567937,pack
+Vaseline Petroleum Jelly 200ml,55,95,78,Personal Care,8901234567938,jar
+Tata Sampann Toor Dal 1kg,70,120,100,Groceries,8901234567939,pack
+Fanta Orange 600ml,85,40,32,Beverages,8901234567940,bottle
+Patanjali Atta 5kg,50,320,280,Groceries,8901234567941,pack
+Garnier Face Wash 100g,100,130,105,Personal Care,8901234567942,tube
+Bourbon Cream 100g,140,35,29,Biscuits,8901234567943,pack
+Thums Up 600ml,90,40,32,Beverages,8901234567944,bottle
+Santoor Soap 125g,115,40,33,Personal Care,8901234567945,pack
+Cadbury Silk 135g,100,90,75,Confectionery,8901234567946,bar
+Tide Detergent 1kg,60,190,165,Household,8901234567947,pack
+Amul Fresh Cream 500ml,30,130,110,Dairy,8901234567948,pack
+Parle Monaco 200g,160,30,25,Biscuits,8901234567949,pack
+Bru Instant Coffee 100g,85,250,210,Groceries,8901234567950,pack
+Pepsodent Toothpaste 150g,80,85,70,Personal Care,8901234567951,pack
+Kissan Jam Mixed Fruit 500g,75,160,135,Groceries,8901234567952,bottle
+Dabur Chyawanprash 1kg,45,350,300,Groceries,8901234567953,pack
+Tang Orange Drink Mix 500g,80,140,115,Groceries,8901234567954,pack
+Bajaj Almond Oil 200ml,65,120,95,Personal Care,8901234567955,bottle
+Sunfeast Marie Light 200g,150,35,28,Biscuits,8901234567956,pack
+Dabur Vatika Hair Oil 200ml,70,110,90,Personal Care,8901234567957,bottle
+7UP 600ml,80,40,32,Beverages,8901234567958,bottle
+MTR Ready-to-Eat Dal Makhani 300g,50,120,100,Groceries,8901234567959,pack
+Amul Skimmed Milk Powder 500g,40,220,190,Dairy,8901234567960,pack
+Lays India’s Magic Masala 52g,145,20,16,Snacks,8901234567961,pack
+Closeup Toothpaste 150g,85,90,75,Personal Care,8901234567962,pack
+Tata Black Salt 200g,100,45,37,Groceries,8901234567963,pack
+Dove Conditioner 180ml,75,130,105,Personal Care,8901234567964,bottle
+Amul Probiotic Yogurt 200g,60,35,28,Dairy,8901234567965,pack
+Britannia Tiger Biscuits 200g,170,38,31,Biscuits,8901234567966,pack
+Nestle KitKat 45g,190,30,25,Confectionery,8901234567967,bar
+Axe Deo Dark Temptation 150ml,50,180,150,Personal Care,8901234567968,can
+Patanjali Honey 500g,55,170,140,Groceries,8901234567969,bottle
+Parle 20-20 Cookies 100g,140,25,20,Biscuits,8901234567970,pack
+MDH Garam Masala 100g,110,45,37,Groceries,8901234567971,pack
+Colgate MaxFresh Toothpaste 125g,90,100,82,Personal Care,8901234567972,pack
+Dabur Amla Hair Oil 200ml,65,100,82,Personal Care,8901234567973,bottle
+Amul Cow Ghee 500ml,40,280,240,Dairy,8901234567974,bottle
+Tata Green Tea Lemon 50 Bags,75,130,105,Groceries,8901234567975,pack
+Lipton Ice Tea Lemon 500ml,85,70,58,Beverages,8901234567976,bottle
+Parle-G 200g,190,20,16,Biscuits,8901234567977,pack
+Hershey's Chocolate Syrup 375g,40,240,200,Groceries,8901234567978,bottle
+Nivea Men Face Wash 100ml,90,120,98,Personal Care,8901234567979,tube
+Tata Salt Lite 1kg,95,28,23,Groceries,8901234567980,pack
+Britannia Milk Bikis 200g,160,40,33,Biscuits,8901234567981,pack
+Amul Toned Milk 1L,75,55,45,Dairy,8901234567982,pouch
+Lays American Style Potato 52g,140,20,16,Snacks,8901234567983,pack
+Dabur Gulabari Rose Water 200ml,60,95,78,Personal Care,8901234567984,bottle
+Saffola Masala Oats 500g,65,190,160,Groceries,8901234567985,pack
+Perk Choco Bar 45g,175,30,25,Confectionery,8901234567986,bar
+Lux International Soap 125g,110,40,33,Personal Care,8901234567987,pack
+Maggi Masala-ae-Magic 12 Pack,100,120,100,Groceries,8901234567988,pack
+Parle Krackjack Peanut 200g,145,35,28,Biscuits,8901234567989,pack
+Amul Fresh Paneer 100g,45,60,50,Dairy,8901234567990,pack
+Nestle Everyday Ghee 1L,35,500,440,Groceries,8901234567991,bottle
+Tide Plus 1kg,55,200,170,Household,8901234567992,pack
+Dettol Soap 125g,105,42,35,Personal Care,8901234567993,pack
+Kellogg’s Chocos 750g,50,310,270,Groceries,8901234567994,box
+Cadbury Bournville 50g,120,50,42,Confectionery,8901234567995,bar
+Lay’s French Onion 52g,142,20,16,Snacks,8901234567996,pack
+Patanjali Dant Kanti Toothpaste 120g,85,80,65,Personal Care,8901234567997,pack
+Amul Butter Pouch 200g,60,98,82,Dairy,8901234567998,pack
+Horlicks Chocolate 500g,68,220,190,Groceries,8901234567999,pack
+Britannia NutriChoice Digestive 200g,135,45,37,Biscuits,8901234568000,pack
+Nivea Soft Cream 200ml,50,120,98,Personal Care,8901234568001,jar
+Tata Tea Agni 500g,85,180,155,Groceries,8901234568002,pack
+Dabur Real Mango 1L,80,110,90,Beverages,8901234568003,bottle
+Amul Cheese Block 1kg,25,560,480,Dairy,8901234568004,pack
+Pepsodent Germicheck 150g,78,85,70,Personal Care,8901234568005,pack
+Parle-G Gluco 500g,180,35,29,Biscuits,8901234568006,pack
+Fortune Soyabean Oil 1L,58,170,150,Groceries,8901234568007,bottle
+Lakme Face Cream 100g,55,140,115,Personal Care,8901234568008,tube
+MTR Sambar Powder 200g,115,75,62,Groceries,8901234568009,pack
+Bournvita Lil Champs 400g,60,190,160,Groceries,8901234568010,pack
+Dove Cream Beauty Soap 125g,108,48,40,Personal Care,8901234568011,pack
+Amul Fresh Lassi 200ml,70,25,20,Beverages,8901234568012,pack
+Sunfeast Dark Fantasy 150g,125,50,42,Biscuits,8901234568013,pack
+Clinic Plus Strong & Long 180ml,88,115,94,Personal Care,8901234568014,bottle
+Tata Sampann Chana Dal 1kg,67,110,92,Groceries,8901234568015,pack
+Cadbury Gems 120g,130,60,50,Confectionery,8901234568016,pack
+Ariel Liquid Detergent 1L,45,220,190,Household,8901234568017,bottle
+Parle Cream Crackers 200g,155,32,26,Biscuits,8901234568018,pack
+Amul Masti Dahi 400g,55,50,42,Dairy,8901234568019,pack
+Nestle Pure Life Water 1L,200,20,16,Beverages,8901234568020,bottle
+Dabur Red Toothpaste 150g,82,88,72,Personal Care,8901234568021,pack
+Tang Guava Drink Mix 500g,77,140,115,Groceries,8901234568022,pack
+Lays Mexican Chilli 52g,148,20,16,Snacks,8901234568023,pack
+Vaseline Intensive Care 400ml,48,180,150,Personal Care,8901234568024,bottle
+Amul Kool Kesar 200ml,65,28,23,Beverages,8901234568025,pack
+Britannia Whole Wheat Bread,85,40,34,Bakery,8901234568026,pack
+Garnier Light Complete 50g,70,150,122,Personal Care,8901234568027,tube
+MDH Pav Bhaji Masala 100g,118,55,45,Groceries,8901234568028,pack
+Bourbon Assorted Cream 150g,132,45,37,Biscuits,8901234568029,pack
+Nivea Men Deo 150ml,52,170,140,Personal Care,8901234568030,can
+Tata Sampann Rajma 1kg,62,130,108,Groceries,8901234568031,pack
+Dabur Real Guava 1L,78,110,90,Beverages,8901234568032,bottle
+Amul Fresh Butter 100g,68,49,41,Dairy,8901234568033,pack
+Maggi Oats Masala Noodles 70g,145,25,20,Groceries,8901234568034,pack
+Parle Gluco Cream 200g,165,34,28,Biscuits,8901234568035,pack
+Colgate Sensitive 100g,88,95,78,Personal Care,8901234568036,pack
+Kissan Orange Marmalade 500g,70,155,130,Groceries,8901234568037,bottle
+Lakme Lip Color 3.5g,40,320,260,Personal Care,8901234568038,stick
+Fortune Rice Bran Oil 1L,54,190,165,Groceries,8901234568039,bottle
+Amul Probiotic Lassi 200ml,62,30,25,Beverages,8901234568040,pack
+Sunfeast Cream Biscuits 200g,158,36,30,Biscuits,8901234568041,pack
+Dove Hair Fall Rescue 180ml,82,125,102,Personal Care,8901234568042,bottle
+Tata Salt Iodized 1kg,115,20,16,Groceries,8901234568043,pack
+Britannia Good Day Butter 200g,138,45,37,Biscuits,8901234568044,pack
+Nestle KitKat Chunky 65g,110,45,37,Confectionery,8901234568045,bar
+Axe Deo Black 150ml,55,180,150,Personal Care,8901234568046,can
+Parle Hide & Seek Choco Chip 100g,135,42,35,Biscuits,8901234568047,pack
+Amul Skimmed Milk 500ml,82,28,23,Dairy,8901234568048,pack
+MDH Kitchen King Masala 100g,122,50,41,Groceries,8901234568049,pack
+Dabur Vatika Enriched Coconut Oil 200ml,68,115,94,Personal Care,8901234568050,bottle
+Bournvita Gold 500g,66,210,180,Groceries,8901234568051,pack
+Lays Magic Masala 52g,146,20,16,Snacks,8901234568052,pack
+Tide Ultra 1kg,58,200,170,Household,8901234568053,pack
+Amul Cheese Cubes 200g,48,135,112,Dairy,8901234568054,pack
+Nivea Men Face Cream 100ml,62,125,102,Personal Care,8901234568055,tube
+Tata Sampann Moong Dal 1kg,72,100,83,Groceries,8901234568056,pack
+Parle Monaco Lite 200g,162,34,28,Biscuits,8901234568057,pack
+Dettol Antiseptic Liquid 550ml,75,130,106,Household,8901234568058,bottle
+Fortune Kachi Ghani Mustard Oil 1L,50,195,170,Groceries,8901234568059,bottle
+Cadbury Dairy Milk Fruit & Nut 145g,95,85,70,Confectionery,8901234568060,bar
+Amul Fresh Cream 200ml,35,52,43,Dairy,8901234568061,pack
+Britannia Bourbon Cream 200g,142,48,40,Biscuits,8901234568062,pack
+Garnier Men Face Wash 100g,92,135,110,Personal Care,8901234568063,tube
+Tang Mango Drink Mix 500g,79,140,115,Groceries,8901234568064,pack
+Lays Wafer Rolls 52g,138,22,18,Snacks,8901234568065,pack
+Vaseline Aloe Fresh 400ml,50,175,144,Personal Care,8901234568066,bottle
+Amul Butter Cubes 100g,65,49,41,Dairy,8901234568067,pack
+Nestle Milkmaid Lite 400g,88,170,144,Groceries,8901234568068,can
+MTR Breakfast Oats 500g,68,180,153,Groceries,8901234568069,pack
+Dove Beauty Bar 125g,112,46,38,Personal Care,8901234568070,pack
+Parle-G 1kg Family Pack,170,65,54,Biscuits,8901234568071,pack
+Tata Tea Premium 500g,82,220,187,Groceries,8901234568072,pack
+Dabur Real Lychee 1L,76,110,90,Beverages,8901234568073,bottle
+Amul Probiotic Buttermilk 200ml,58,25,20,Beverages,8901234568074,pack
+Sunfeast Marie Gold 200g,155,35,29,Biscuits,8901234568075,pack
+Clinic Plus Anti-Dandruff 180ml,85,115,94,Personal Care,8901234568076,bottle
+Tata Sampann Masoor Dal 1kg,68,115,95,Groceries,8901234568077,pack
+Lakme Sun Expert SPF 24 100g,58,160,131,Personal Care,8901234568078,cream
+Fortune Olive Oil 500ml,35,320,272,Groceries,8901234568079,bottle
+Amul Paneer Cubes 200g,42,120,100,Dairy,8901234568080,pack
+Britannia Marie Light 400g,148,65,54,Biscuits,8901234568081,pack
+Nivea Soft for Face 150ml,55,110,90,Personal Care,8901234568082,jar
+MDH Chaat Masala 100g,125,48,40,Groceries,8901234568083,pack
+Perk Fizz 50g,165,32,26,Confectionery,8901234568084,bar
+Patanjali Dant Kanti Gel 100g,88,85,69,Personal Care,8901234568085,tube
+Amul Fresh Milk 1L,90,55,45,Dairy,8901234568086,pouch
+Maggi Coconut Milk Noodles 70g,140,25,20,Groceries,8901234568087,pack
+Parle Krackjack Original 200g,150,35,29,Biscuits,8901234568088,pack
+Dabur Honey Squeezy 500g,62,185,156,Groceries,8901234568089,bottle
+Tide Naturals 1kg,52,190,161,Household,8901234568090,pack
+Lays Tomato Tango 52g,144,20,16,Snacks,8901234568091,pack
+Vaseline Cocoa Radiant 400ml,52,185,157,Personal Care,8901234568092,bottle
+Amul Masti Dahi 200g,60,26,22,Dairy,8901234568093,pack
+Britannia Little Hearts 100g,160,30,25,Biscuits,8901234568094,pack
+Garnier Vitamin C Serum 30ml,45,280,238,Personal Care,8901234568095,bottle
+Tata Sampann Urad Dal 1kg,70,125,106,Groceries,8901234568096,pack
+Dove Hair Fall Rescue Shampoo 340ml,75,220,187,Personal Care,8901234568097,bottle
+Nestle KitKat Dark 45g,115,35,29,Confectionery,8901234568098,bar
+Axe Deo Excite 150ml,58,180,153,Personal Care,8901234568099,can
+Fortune Canola Oil 1L,52,180,153,Groceries,8901234568100,bottle
+Amul Cow Milk 500ml,95,28,24,Dairy,8901234568101,pack
+Maggi Vegetable Atta Noodles 70g,138,26,22,Groceries,8901234568102,pack
+Parle-G Lemon 200g,185,20,17,Biscuits,8901234568103,pack
+Colgate Visible White 125g,92,110,93,Personal Care,8901234568104,pack
+Kissan Mixed Fruit Jam 500g,72,160,136,Groceries,8901234568105,bottle
+Lakme Absolute Mattreal Skin Natural Mousse 40g,48,350,297,Personal Care,8901234568106,pack
+Britannia NutriChoice Oats 200g,130,48,41,Biscuits,8901234568107,pack
+Dabur Real Apple 1L,82,110,93,Beverages,8901234568108,bottle
+Amul Fresh Cheese 200g,50,130,110,Dairy,8901234568109,pack
+Nivea Creme 150ml,60,115,97,Personal Care,8901234568110,jar
+Tata Sampann Moth Dal 1kg,65,105,89,Groceries,8901234568111,pack
+Sunfeast Farmlite Digestive Oats 200g,140,52,44,Biscuits,8901234568112,pack
+MDH Jeera Powder 100g,120,45,38,Groceries,8901234568113,pack
+Perk Choco Bar Almond 45g,170,32,27,Confectionery,8901234568114,bar
+Patanjali Kesh Kanti Shampoo 200ml,85,115,97,Personal Care,8901234568115,bottle
+Amul Skimmed Milk 1L,78,55,46,Dairy,8901234568116,pouch
+Maggi Atta Masala Noodles 70g,142,25,21,Groceries,8901234568117,pack
+Parle-G Chocolate 200g,188,20,17,Biscuits,8901234568118,pack
+Dettol Skincare Soap 125g,105,44,37,Personal Care,8901234568119,pack
+Tide Plus White 1kg,54,200,170,Household,8901234568120,pack
+Lays American Style Cream & Onion 52g,146,20,17,Snacks,8901234568121,pack
+Vaseline Intensive Care Cocoa Radiant 400ml,50,185,157,Personal Care,8901234568122,bottle
+Amul Paneer 100g,45,60,51,Dairy,8901234568123,pack
+Britannia Glucose-D 500g,165,42,36,Biscuits,8901234568124,pack
+Garnier Micellar Water 400ml,78,220,187,Personal Care,8901234568125,bottle
+Tata Sampann Chana Dal Split 1kg,70,108,92,Groceries,8901234568126,pack
+Dove Nourishing Body Wash 250ml,80,150,127,Personal Care,8901234568127,bottle
+Nestle Milkybar 50g,125,40,34,Confectionery,8901234568128,bar
+Axe Deo Phoenix 150ml,56,180,153,Personal Care,8901234568129,can
+Fortune Rice Bran Oil Lite 1L,52,195,166,Groceries,8901234568130,bottle
+Amul Fresh Cream 100ml,40,26,22,Dairy,8901234568131,pack
+Maggi Masala Noodles 5 Pack,110,55,47,Groceries,8901234568132,pack
+Parle Cream Crackers Cheese 200g,152,34,29,Biscuits,8901234568133,pack
+Colgate Total 150g,88,98,83,Personal Care,8901234568134,pack
+Kissan Strawberry Jam 500g,70,155,132,Groceries,8901234568135,bottle
+Lakme Rose Powder 50g,55,160,136,Personal Care,8901234568136,box
+Britannia Bourbon Fills 100g,135,42,36,Biscuits,8901234568137,pack
+Dabur Real Guava 200ml,120,25,21,Beverages,8901234568138,pack
+Amul Cheese Spread 200g,45,130,110,Dairy,8901234568139,pack
+Nivea Men Dark Spot Reduction 100ml,65,140,119,Personal Care,8901234568140,tube
+Tata Sampann Whole Masoor 1kg,68,118,100,Groceries,8901234568141,pack
+Sunfeast Dark Fantasy Choco Fills 150g,128,52,44,Biscuits,8901234568142,pack
+MDH Coriander Powder 100g,118,46,39,Groceries,8901234568143,pack
+Perk Chocolate Bar 20g,185,20,17,Confectionery,8901234568144,bar
+Patanjali Aloe Vera Gel 200ml,75,110,93,Personal Care,8901234568145,bottle
+Amul Fresh Milk Pouch 500ml,98,28,24,Dairy,8901234568146,pouch
+Maggi Veggie Noodles 70g,140,25,21,Groceries,8901234568147,pack
+Parle-G Vanilla 200g,186,20,17,Biscuits,8901234568148,pack
+Dettol Original Liquid 550ml,72,130,110,Household,8901234568149,bottle
+Tide Hygienic Clean 1kg,56,205,174,Household,8901234568150,pack
+Lays Puffcorn Butter 52g,140,22,19,Snacks,8901234568151,pack
+Vaseline Healthy White 400ml,52,190,161,Personal Care,8901234568152,bottle
+Amul Fresh Butter 50g,70,25,21,Dairy,8901234568153,pack
+Britannia Treat 100g,155,35,30,Biscuits,8901234568154,pack
+Garnier Skin Naturals 100g,85,135,114,Personal Care,8901234568155,tube
+Tata Sampann Yellow Moong Dal 1kg,72,105,89,Groceries,8901234568156,pack
+Dove DermaSpa Body Wash 250ml,78,155,132,Personal Care,8901234568157,bottle
+Nestle Crunch 55g,110,42,36,Confectionery,8901234568158,bar
+Axe Deo Musc 150ml,54,175,149,Personal Care,8901234568159,can
+Fortune Sunflower Oil 500ml,65,95,81,Groceries,8901234568160,bottle
+Amul Probiotic Curd 200g,58,30,25,Dairy,8901234568161,pack
+Maggi Onion Noodles 70g,138,25,21,Groceries,8901234568162,pack
+Parle 20-20 Peanut Butter 100g,138,28,24,Biscuits,8901234568163,pack
+Colgate Herbal 100g,85,88,75,Personal Care,8901234568164,pack
+Kissan Orange Marmalade 200g,75,70,59,Groceries,8901234568165,bottle
+Lakme Absolute White Intense Concealer 5ml,42,280,238,Personal Care,8901234568166,stick
+Britannia Marie Gold 400g,145,68,58,Biscuits,8901234568167,pack
+Dabur Real Mixed Fruit 1L,84,110,93,Beverages,8901234568168,bottle
+Amul Fresh Paneer Cubes 100g,48,60,51,Dairy,8901234568169,pack
+Nivea Men Oil Control 100ml,68,130,110,Personal Care,8901234568170,tube
+Tata Sampann Green Moong Whole 1kg,70,120,102,Groceries,8901234568171,pack
+Sunfeast Mom’s Magic 200g,142,45,38,Biscuits,8901234568172,pack
+MDH Turmeric Powder 100g,122,44,37,Groceries,8901234568173,pack
+Perk Fizz Mint 50g,160,32,27,Confectionery,8901234568174,bar
+Patanjali Neem Face Wash 100ml,88,95,80,Personal Care,8901234568175,tube
+Amul Skim Milk Powder 200g,50,90,76,Dairy,8901234568176,pack
+Maggi Masala Noodles 70g,150,22,19,Groceries,8901234568177,pack
+Parle-G Cardamom 200g,182,20,17,Biscuits,8901234568178,pack
+Dettol Original Bar Soap 125g,108,42,36,Personal Care,8901234568179,pack
+Tide Easy Wash 1kg,58,195,166,Household,8901234568180,pack
+Lays Wafer Rolls Spicy 52g,135,22,19,Snacks,8901234568181,pack
+Vaseline Aloe Fresh Glow 400ml,54,180,153,Personal Care,8901234568182,bottle
+Amul Fresh Cream 50ml,45,14,12,Dairy,8901234568183,pack
+Britannia Good Day Choco Chip 200g,135,45,38,Biscuits,8901234568184,pack
+Garnier Light Complete UV Serum 30ml,72,210,178,Personal Care,8901234568185,bottle
+Tata Sampann Kabuli Chana 1kg,60,140,119,Groceries,8901234568186,pack
+Dove Hair Fall Rescue Conditioner 180ml,72,130,110,Personal Care,8901234568187,bottle
+Nestle Milkybar Wafer 30g,120,25,21,Confectionery,8901234568188,pack
+Axe Deo Black Fresh 150ml,56,180,153,Personal Care,8901234568189,can
+Fortune Sunlite Refined Oil 1L,58,185,157,Groceries,8901234568190,bottle
+Amul Fresh Milk 200ml,110,12,10,Dairy,8901234568191,pack
+Maggi Tomato Noodles 70g,136,25,21,Groceries,8901234568192,pack
+Parle-G Coffee 200g,184,20,17,Biscuits,8901234568193,pack
+Colgate Strong Teeth 125g,90,95,81,Personal Care,8901234568194,pack
+Kissan Apple Jam 500g,68,155,132,Groceries,8901234568195,bottle
+Lakme Eyeconic Kajal 1.2g,60,180,153,Personal Care,8901234568196,stick
+Britannia NutriChoice Digestive Zero 200g,132,48,41,Biscuits,8901234568197,pack
+Dabur Real Pomegranate 1L,80,115,98,Beverages,8901234568198,bottle
+Amul Fresh Cheese Cubes 100g,52,65,55,Dairy,8901234568199,pack
+Nivea Men Deep 100ml,70,135,115,Personal Care,8901234568200,tube

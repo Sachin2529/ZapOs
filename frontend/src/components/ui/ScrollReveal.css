@@ -1,0 +1,13 @@
+.scroll-reveal {
+    /* Ensure the container can be transformed */
+    will-change: transform;
+}
+
+.scroll-reveal-text {
+    margin: 0;
+}
+
+.word {
+    display: inline-block;
+    will-change: opacity, filter, transform;
+}

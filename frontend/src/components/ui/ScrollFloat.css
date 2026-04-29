@@ -1,0 +1,14 @@
+.scroll-float {
+    overflow: hidden;
+}
+
+.scroll-float-text {
+    display: inline-block;
+    line-height: 1;
+    overflow: hidden;
+}
+
+.scroll-float .char {
+    display: inline-block;
+    will-change: transform, opacity;
+}

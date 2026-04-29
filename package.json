@@ -1,0 +1,56 @@
+{
+  "name": "zapos",
+  "version": "1.0.0",
+  "description": "ZapOs - Ask Your Business, It Answers",
+  "author": "ZapOs",
+  "main": "electron/main.js",
+  "scripts": {
+    "electron": "electron .",
+    "build:frontend": "cd frontend && npm run build",
+    "build:exe": "npm run build:frontend && electron-builder"
+  },
+  "build": {
+    "appId": "com.zapos.app",
+    "productName": "ZapOs",
+    "directories": {
+      "output": "dist-exe"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+  {
+    "from": "backend",
+    "to": "backend",
+    "filter": ["**/*", "!.git/**", "!*.md", "!.gitignore"]
+  },
+  {
+    "from": "backend/node_modules",
+    "to": "backend/node_modules",
+    "filter": ["**/*"]
+  },
+  {
+    "from": "frontend/dist",
+    "to": "frontend/dist"
+  }
+],
+    "asarUnpack": [
+      "resources/backend/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+   "nsis": {
+  "oneClick": true,
+  "shortcutName": "ZapOs",
+  "createDesktopShortcut": true,
+  "createStartMenuShortcut": true
+}
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  }
+}

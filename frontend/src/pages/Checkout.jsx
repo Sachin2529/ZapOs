@@ -11,6 +11,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { Tag, Percent, IndianRupee } from 'lucide-react';
+//
+import { useAuth } from '../context/AuthContext';
+
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
@@ -64,6 +67,7 @@ const Receipt = ({ data }) => {
 
 const Checkout = () => {
   const [products, setProducts] = useState([]);
+  const { authFetch } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
 
@@ -103,7 +107,7 @@ const Checkout = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await fetch(`${API_BASE}/api/stock/all`);
+      const response = await authFetch(`${API_BASE}/api/stock/all`);
       if (response.ok) {
         const json = await response.json();
         setProducts(json.data || json);
@@ -157,7 +161,7 @@ const Checkout = () => {
 
     if (phone.length === 10) {
       try {
-        const response = await fetch(`${API_BASE}/api/sales/summary/${phone}`);
+        const response = await authFetch(`${API_BASE}/api/sales/summary/${phone}`);
         if (response.ok) {
           const json = await response.json();
           if (json.data) {
@@ -262,7 +266,7 @@ const getOfferLabel = () => {
         total: calculateTotal()
       };
 
-      const response = await fetch(`${API_BASE}/api/checkout`, {
+      const response = await authFetch(`${API_BASE}/api/checkout`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(saleData)

@@ -32,10 +32,15 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Label } from "@/components/ui/label";
 import { toast } from 'sonner';
+//
+import { useAuth } from '../context/AuthContext';
+
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const Customers = () => {
+  //
+  const { authFetch } = useAuth();
   const [customers, setCustomers] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(true);
@@ -56,7 +61,7 @@ const Customers = () => {
         ? `${API_BASE}/api/sales/list?q=${searchQuery}`
         : `${API_BASE}/api/sales/list`;
 
-      const response = await fetch(url);
+      const response = await authFetch(url);
       if (response.ok) {
         const json = await response.json();
         setCustomers(json.data || []);
@@ -86,7 +91,7 @@ const Customers = () => {
 
     try {
       setIsUpdating(true);
-      const response = await fetch(`${API_BASE}/api/sales/customer/${editingCustomer.phone}`, {
+      const response = await authFetch(`${API_BASE}/api/sales/customer/${editingCustomer.phone}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: newName })
@@ -110,7 +115,7 @@ const Customers = () => {
   const handleDeleteCustomer = async () => {
     try {
       setIsDeleting(true);
-      const response = await fetch(`${API_BASE}/api/sales/customer/${deletingCustomer.phone}`, {
+      const response = await authFetch(`${API_BASE}/api/sales/customer/${deletingCustomer.phone}`, {
         method: 'DELETE'
       });
 

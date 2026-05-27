@@ -12,6 +12,7 @@ import {
   Terminal, Wifi, WifiOff, ChevronRight, Circle,
   Mic, Square
 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 const LS_KEY = 'zapos_ai_conversations';
@@ -21,15 +22,16 @@ const nextId = () => ++_msgId;
 
 // ─── Ollama Status Banner ─────────────────────────────────────────────────────
 function OllamaStatusBanner({ onStatusChange }) {
-  const [status, setStatus] = useState(null); // null=loading, 'ok', 'offline', 'no-model'
+  const [status, setStatus] = useState(null);
   const [modelName, setModelName] = useState('qwen3:4b');
   const [expanded, setExpanded] = useState(false);
   const [checking, setChecking] = useState(false);
+  const { authFetch } = useAuth();
 
   const check = useCallback(async (showSpinner = false) => {
     if (showSpinner) setChecking(true);
     try {
-      const res = await fetch(`${API_BASE}/api/ai/status`, { signal: AbortSignal.timeout(6000) });
+      const res = await authFetch(`${API_BASE}/api/ai/status`, { signal: AbortSignal.timeout(6000) });
       const json = await res.json();
       const d = json.data || {};
       setModelName(d.model || 'qwen3:4b');
@@ -42,7 +44,7 @@ function OllamaStatusBanner({ onStatusChange }) {
     } finally {
       setChecking(false);
     }
-  }, [onStatusChange]);
+  }, [onStatusChange, authFetch]);
 
   useEffect(() => {
     check();
@@ -326,7 +328,6 @@ function ConvRow({ conv, isActive, onSelect, onRename, onDelete }) {
           </>
         )}
       </div>
-      {/* Action buttons — only show on hover, not editing */}
       {!editing && (
         <div className={`flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0`}>
           <button
@@ -400,6 +401,7 @@ function HistoryPanel({ conversations, activeId, onSelect, onNew, onRename, onDe
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 export default function AiChat() {
+  const { authFetch } = useAuth();
   const [conversations, setConversations] = useState(() => loadConversations());
   const [activeConvId, setActiveConvId] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -458,7 +460,7 @@ export default function AiChat() {
     try {
       const formData = new FormData();
       formData.append('audio', blob, 'recording.webm');
-      const res = await fetch(`${API_BASE}/api/ai/transcribe`, {
+      const res = await authFetch(`${API_BASE}/api/ai/transcribe`, {
         method: 'POST',
         body: formData,
       });
@@ -474,7 +476,6 @@ export default function AiChat() {
     }
   };
 
-  // Persist whenever conversations change
   useEffect(() => { saveConversations(conversations); }, [conversations]);
 
   const scrollToBottom = () => messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -494,7 +495,6 @@ export default function AiChat() {
     return id;
   }, []);
 
-  // Restore last active conversation on mount
   useEffect(() => {
     const saved = loadConversations();
     if (saved.length > 0) {
@@ -552,7 +552,7 @@ export default function AiChat() {
 
     try {
       const history = newMessages.slice(-20).map(m => ({ role: m.role, content: m.content }));
-      const res = await fetch(`${API_BASE}/api/ai/chat`, {
+      const res = await authFetch(`${API_BASE}/api/ai/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: trimmed, history: history.slice(0, -1) }),

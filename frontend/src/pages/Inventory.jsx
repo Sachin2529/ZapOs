@@ -16,6 +16,7 @@ import {
   FileSpreadsheet,
   Image as ImageIcon,
   Trash2,
+  FlaskConical,
   X
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -46,10 +47,12 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useAuth } from '../context/AuthContext';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const Inventory = () => {
+  const { authFetch } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
   const [products, setProducts] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
@@ -57,6 +60,9 @@ const Inventory = () => {
   const [ownerPhone, setOwnerPhone] = useState('');
   const [deletingProduct, setDeletingProduct] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [stockItems, setStockItems] = useState([]);
+  const [bomItems, setBomItems] = useState([]); // [{ stock_item_id, stock_item_name, unit, quantity_used }]
+  const [bomSearch, setBomSearch] = useState('');
 
   // New Product Form State
   const [newProduct, setNewProduct] = useState({
@@ -77,12 +83,13 @@ const Inventory = () => {
   useEffect(() => {
     fetchProducts();
     fetchSettings();
+    fetchStockItems();
   }, []);
 
   const fetchProducts = async () => {
     try {
       setIsLoading(true);
-      const response = await fetch(`${API_BASE}/api/stock/all`);
+      const response = await authFetch(`${API_BASE}/api/stock/all`);
       if (response.ok) {
         const json = await response.json();
         setProducts(json.data || json);
@@ -95,9 +102,21 @@ const Inventory = () => {
     }
   };
 
+  const fetchStockItems = async () => {
+  try {
+    const res = await authFetch(`${API_BASE}/api/stock-items`);
+    if (res.ok) {
+      const json = await res.json();
+      setStockItems(json.data || []);
+    }
+  } catch (err) {
+    console.error('Failed to fetch stock items');
+  }
+};
+
   const fetchSettings = async () => {
     try {
-      const response = await fetch(`${API_BASE}/api/settings/owner-phone`);
+      const response = await authFetch(`${API_BASE}/api/settings/owner-phone`);
       if (response.ok) {
         const json = await response.json();
         setOwnerPhone(json.data || '');
@@ -111,12 +130,36 @@ const Inventory = () => {
   console.log("Edit product:", product);
   // later → open dialog
 };
+  const addBomItem = (stockItem) => {
+  const exists = bomItems.find(b => b.stock_item_id === stockItem.id);
+  if (exists) {
+    toast.error('Already added');
+    return;
+  }
+  setBomItems([...bomItems, {
+    stock_item_id: stockItem.id,
+    stock_item_name: stockItem.name,
+    unit: stockItem.unit,
+    quantity_used: 1
+  }]);
+  setBomSearch('');
+};
+
+const removeBomItem = (stockItemId) => {
+  setBomItems(bomItems.filter(b => b.stock_item_id !== stockItemId));
+};
+
+const updateBomQty = (stockItemId, qty) => {
+  setBomItems(bomItems.map(b =>
+    b.stock_item_id === stockItemId ? { ...b, quantity_used: qty } : b
+  ));
+};
 
 const handleDeleteProduct = async () => {
   try {
     setIsDeleting(true);
 
-    const res = await fetch(`${API_BASE}/api/stock/${deletingProduct.id}`, {
+    const res = await authFetch(`${API_BASE}/api/stock/${deletingProduct.id}`, {
       method: "DELETE",
     });
 
@@ -143,18 +186,8 @@ const handleDeleteProduct = async () => {
 
     try {
       setIsLoading(true);
-      const response = await fetch(`${API_BASE}/api/stock/update`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          sentence: `Manual Entry`, // AI endpoint fallback
-          // The backend currently uses AI to extract, but I'll add a direct upsert logic or update the endpoint
-          // For now, let's use the new bulk-upsert endpoint for single manual entry too or update controllers
-        })
-      });
 
-      // Since I added bulkUpsert, I'll use that for better control
-      const bulkRes = await fetch(`${API_BASE}/api/stock/bulk-upsert`, {
+      const bulkRes = await authFetch(`${API_BASE}/api/stock/bulk-upsert`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -172,11 +205,29 @@ const handleDeleteProduct = async () => {
       });
 
       if (bulkRes.ok) {
+        const bulkJson = await bulkRes.json();
+        console.log('bulk upsert response:', bulkJson);
+
+        // Save BOM if any stock items were added
+        if (bomItems.length > 0) {
+          const savedProduct = bulkJson.data?.[0];
+          if (savedProduct?.id) {
+            await authFetch(`${API_BASE}/api/stock-items/bom/${savedProduct.id}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ items: bomItems })
+            });
+          }
+        }
+
         toast.success(`Product ${newProduct.name} saved successfully`);
         setIsAddModalOpen(false);
         setNewProduct({
-          name: '', price: '', cost_price: '', category: '', stock_quantity: '', unit: 'pcs', barcode: '', min_stock_threshold: '10', image_url: ''
+          name: '', price: '', cost_price: '', category: '',
+          stock_quantity: '', unit: 'pcs', barcode: '',
+          min_stock_threshold: '10', image_url: ''
         });
+        setBomItems([]);
         fetchProducts();
       } else {
         throw new Error('Failed to save product');
@@ -186,9 +237,9 @@ const handleDeleteProduct = async () => {
     } finally {
       setIsLoading(false);
     }
-  };
+  };  // ← this closing brace was missing
 
-  const handleCSVImport = async (e) => {
+  const handleCSVImport = async (e) => {  // ← now correctly outside handleAddProduct
     const file = e.target.files[0];
     if (!file) return;
 
@@ -221,7 +272,7 @@ const handleDeleteProduct = async () => {
 
       try {
         setIsLoading(true);
-        const response = await fetch(`${API_BASE}/api/stock/bulk-upsert`, {
+        const response = await authFetch(`${API_BASE}/api/stock/bulk-upsert`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ products: parsedProducts })
@@ -308,7 +359,7 @@ const handleDeleteProduct = async () => {
   const quickStockUpdate = async (id, currentStock, delta) => {
     try {
       const newStock = Math.max(0, currentStock + delta);
-      const response = await fetch(`${API_BASE}/api/stock/${id}`, {
+      const response = await authFetch(`${API_BASE}/api/stock/${id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ stock_quantity: newStock })
@@ -503,7 +554,88 @@ const handleDeleteProduct = async () => {
                       </div>
                     </div>
                   </div>
+                  {/* BOM Section */}
+<div className="col-span-2 space-y-3 border border-border/50 rounded-xl p-4 bg-secondary/20">
+  <div className="flex items-center justify-between">
+    <Label className="text-xs uppercase font-bold text-muted-foreground flex items-center gap-2">
+      <FlaskConical className="w-3.5 h-3.5" /> Stock Items Used (Optional)
+    </Label>
+    <span className="text-[10px] text-muted-foreground">Leave empty if not applicable</span>
+  </div>
 
+  {/* Search & Add Stock Item */}
+  <div className="relative">
+    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+    <Input
+      placeholder="Search stock items to add..."
+      className="pl-9 h-9 text-sm bg-background"
+      value={bomSearch}
+      onChange={e => setBomSearch(e.target.value)}
+    />
+    {/* Dropdown */}
+    {bomSearch && (
+      <div className="absolute top-10 left-0 right-0 z-50 bg-card border border-border rounded-lg shadow-xl max-h-40 overflow-y-auto">
+        {stockItems
+          .filter(s =>
+            s.name.toLowerCase().includes(bomSearch.toLowerCase()) &&
+            !bomItems.find(b => b.stock_item_id === s.id)
+          )
+          .map(s => (
+            <div
+              key={s.id}
+              className="px-3 py-2 hover:bg-secondary cursor-pointer text-sm flex items-center justify-between"
+              onClick={() => addBomItem(s)}
+            >
+              <span className="font-medium">{s.name}</span>
+              <span className="text-[10px] text-muted-foreground">
+                {s.quantity} {s.unit} available
+              </span>
+            </div>
+          ))
+        }
+        {stockItems.filter(s =>
+          s.name.toLowerCase().includes(bomSearch.toLowerCase()) &&
+          !bomItems.find(b => b.stock_item_id === s.id)
+        ).length === 0 && (
+          <div className="px-3 py-2 text-sm text-muted-foreground">No stock items found</div>
+        )}
+      </div>
+    )}
+  </div>
+
+  {/* Added BOM Items */}
+  {bomItems.length > 0 && (
+    <div className="space-y-2">
+      {bomItems.map(item => (
+        <div key={item.stock_item_id} className="flex items-center gap-2 bg-background rounded-lg px-3 py-2">
+          <span className="text-sm font-medium flex-1">{item.stock_item_name}</span>
+          <Input
+            type="number"
+            className="h-7 w-20 text-xs text-center"
+            value={item.quantity_used}
+            min="0.01"
+            step="0.01"
+            onChange={e => updateBomQty(item.stock_item_id, e.target.value)}
+          />
+          <span className="text-[10px] text-muted-foreground w-8">{item.unit}</span>
+          <Button
+            variant="ghost" size="icon"
+            className="h-6 w-6 hover:text-red-500"
+            onClick={() => removeBomItem(item.stock_item_id)}
+          >
+            <X className="w-3 h-3" />
+          </Button>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {bomItems.length === 0 && !bomSearch && (
+    <p className="text-[11px] text-muted-foreground text-center py-2">
+      No stock items linked — product won't deduct raw materials on sale
+    </p>
+  )}
+</div>
                   <div className="col-span-2">
                     <Button type="submit" disabled={isLoading} className="w-full h-12 font-bold text-lg gap-2">
                       {isLoading ? 'SAVING...' : <><Plus className="w-5 h-5" /> RECOGNIZE & SAVE PRODUCT</>}

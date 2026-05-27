@@ -65,32 +65,30 @@ class ProductModel {
   }
 
   // Bulk upsert for CSV imports
-  static async bulkUpsert(productsArray) {
-    return await db.transaction(async (tx) => {
-      const results = [];
-      for (const product of productsArray) {
-        const { name, stock_quantity, price, cost_price, category, barcode, unit, image_url } = product;
-        const res = await tx.query(
-          `INSERT INTO products (name, stock_quantity, price, cost_price, category, barcode, unit, image_url) 
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8) 
-           ON CONFLICT (name) 
-           DO UPDATE SET 
-             stock_quantity = EXCLUDED.stock_quantity,
-             price = COALESCE(EXCLUDED.price, products.price),
-             cost_price = COALESCE(EXCLUDED.cost_price, products.cost_price),
-             category = COALESCE(EXCLUDED.category, products.category),
-             barcode = COALESCE(EXCLUDED.barcode, products.barcode),
-             unit = COALESCE(EXCLUDED.unit, products.unit),
-             image_url = COALESCE(EXCLUDED.image_url, products.image_url),
-             updated_at = NOW()
-           RETURNING *`,
-          [name, stock_quantity, price, cost_price, category, barcode, unit || 'piece', image_url]
-        );
-        results.push(res.rows[0]);
-      }
-      return results;
-    });
+static async bulkUpsert(productsArray) {
+  const results = [];
+  for (const product of productsArray) {
+    const { name, stock_quantity, price, cost_price, category, barcode, unit, image_url } = product;
+    const res = await db.query(
+      `INSERT INTO products (name, stock_quantity, price, cost_price, category, barcode, unit, image_url) 
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8) 
+       ON CONFLICT (name) 
+       DO UPDATE SET 
+         stock_quantity = EXCLUDED.stock_quantity,
+         price = COALESCE(EXCLUDED.price, products.price),
+         cost_price = COALESCE(EXCLUDED.cost_price, products.cost_price),
+         category = COALESCE(EXCLUDED.category, products.category),
+         barcode = COALESCE(EXCLUDED.barcode, products.barcode),
+         unit = COALESCE(EXCLUDED.unit, products.unit),
+         image_url = COALESCE(EXCLUDED.image_url, products.image_url),
+         updated_at = NOW()
+       RETURNING *`,
+      [name, stock_quantity, price, cost_price, category, barcode, unit || 'piece', image_url]
+    );
+    results.push(res.rows[0]);
   }
+  return results;
+}
 
   // Get low stock products
   static async findLowStock() {

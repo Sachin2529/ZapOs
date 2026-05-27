@@ -16,10 +16,13 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from '@/components/ui/button';
 import { Eye, Trash2, Calendar, User, ShoppingBag, Receipt } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const History = () => {
+  const { authFetch } = useAuth();
   const [sales, setSales] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedSale, setSelectedSale] = useState(null);
@@ -32,7 +35,7 @@ const History = () => {
   const fetchHistory = async () => {
     try {
       setIsLoading(true);
-      const response = await fetch(`${API_BASE}/api/sales/recent?limit=50`);
+      const response = await authFetch(`${API_BASE}/api/sales/recent?limit=50`);
       if (response.ok) {
         const json = await response.json();
         setSales(json.data || []);
@@ -50,7 +53,7 @@ const History = () => {
     }
 
     try {
-      const response = await fetch(`${API_BASE}/api/sales/${id}`, {
+      const response = await authFetch(`${API_BASE}/api/sales/${id}`, {
         method: 'DELETE',
       });
 

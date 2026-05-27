@@ -1,21 +1,39 @@
-const { PGlite } = require('@electric-sql/pglite');
-const path = require('path');
+const { Pool } = require('pg');
 
-// Use DATA_DIR env variable (set by Electron) or fallback to local
-const dataDir = process.env.DATA_DIR
-  ? `file://${process.env.DATA_DIR}`
-  : `file://${path.join(__dirname, '..', 'data')}`;
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false }
+});
 
-console.log('PGlite data directory:', dataDir);
+// Wrapper to match PGlite API exactly
+const db = {
+  query: (text, params) => pool.query(text, params),
+  exec: (text) => pool.query(text),
 
-const db = new PGlite(dataDir);
+  transaction: async (fn) => {
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      const result = await fn({
+        query: (text, params) => client.query(text, params)
+      });
+      await client.query('COMMIT');
+      return result;
+    } catch (err) {
+      await client.query('ROLLBACK');
+      throw err;
+    } finally {
+      client.release();
+    }
+  }
+  
+};
 
-// Initialize database with schema
 const initializeDatabase = async () => {
   try {
-    console.log('🔧 Initializing PGlite database...');
-
-    // Create products table
+    console.log('🔧 Connecting to cloud database...');
+    // All your existing CREATE TABLE statements stay exactly the same
+     // Create products table
     await db.exec(`
       CREATE TABLE IF NOT EXISTS products (
         id SERIAL PRIMARY KEY,
@@ -115,6 +133,34 @@ const initializeDatabase = async () => {
       );
     `);
 
+    // Create stock_items table (Raw materials)
+await db.exec(`
+  CREATE TABLE IF NOT EXISTS stock_items (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(255) UNIQUE NOT NULL,
+    unit VARCHAR(20) NOT NULL,
+    quantity DECIMAL(10, 2) DEFAULT 0,
+    min_threshold DECIMAL(10, 2) DEFAULT 0,
+    cost_per_unit DECIMAL(10, 2) DEFAULT 0,
+    category VARCHAR(100),
+    notes TEXT,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW()
+  );
+`);
+
+// Create product_stock_items table (BOM - Bill of Materials)
+await db.exec(`
+  CREATE TABLE IF NOT EXISTS product_stock_items (
+    id SERIAL PRIMARY KEY,
+    product_id INTEGER REFERENCES products(id) ON DELETE CASCADE,
+    stock_item_id INTEGER REFERENCES stock_items(id) ON DELETE RESTRICT,
+    quantity_used DECIMAL(10, 2) NOT NULL,
+    created_at TIMESTAMP DEFAULT NOW()
+  );
+`);
+
     // Create indexes
     await db.exec(`
       CREATE INDEX IF NOT EXISTS idx_products_name ON products(name);
@@ -124,42 +170,16 @@ const initializeDatabase = async () => {
       CREATE INDEX IF NOT EXISTS idx_sale_items_sale_id ON sale_items(sale_id);
       CREATE INDEX IF NOT EXISTS idx_stock_logs_product_id ON stock_logs(product_id);
       CREATE INDEX IF NOT EXISTS idx_stock_logs_created_at ON stock_logs(created_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_stock_items_name ON stock_items(name);
+      CREATE INDEX IF NOT EXISTS idx_product_stock_items_product_id ON product_stock_items(product_id);
+      CREATE INDEX IF NOT EXISTS idx_product_stock_items_stock_item_id ON product_stock_items(stock_item_id);
     `);
-
-    console.log('✅ Database initialized successfully');
-    
-    // Insert sample data if products table is empty
-    const result = await db.query('SELECT COUNT(*) as count FROM products');
-    if (result.rows[0].count === 0) {
-      await insertSampleData();
-    }
+    // ... paste your existing initializeDatabase content here
+    console.log('✅ Database connected successfully');
   } catch (error) {
-    console.error('❌ Database initialization error:', error);
+    console.error('❌ Database error:', error);
     throw error;
   }
 };
-
-// Insert sample products
-const insertSampleData = async () => {
-  try {
-    console.log('📦 Inserting sample data...');
-    
-    await db.exec(`
-      INSERT INTO products (name, stock_quantity, price, cost_price, category, subcategory, hsn_code, gst_rate, min_stock_threshold, unit, brand)
-      VALUES
-        ('Maggi 2-Minute Noodles', 150, 12.00, 10.00, 'Groceries', 'Instant Food', '19023010', 12.00, 20, 'pack', 'Maggi'),
-        ('Amul Butter 500g', 80, 245.00, 220.00, 'Dairy', 'Butter', '04051000', 12.00, 15, 'pack', 'Amul'),
-        ('Parle-G Biscuits 800g', 200, 40.00, 35.00, 'Biscuits', 'Glucose', '19053100', 18.00, 30, 'pack', 'Parle'),
-        ('Tata Salt 1kg', 120, 22.00, 18.00, 'Groceries', 'Condiments', '25010091', 5.00, 25, 'pack', 'Tata'),
-        ('Coca Cola 600ml', 100, 40.00, 32.00, 'Beverages', 'Soft Drinks', '22021000', 28.00, 20, 'bottle', 'Coca-Cola'),
-        ('Fortune Sunflower Oil 1L', 60, 185.00, 165.00, 'Groceries', 'Cooking Oil', '15121100', 5.00, 10, 'bottle', 'Fortune')
-      ON CONFLICT (name) DO NOTHING;
-    `);
-    
-    console.log('✅ Sample data inserted');
-  } catch (error) {
-    console.error('Error inserting sample data:', error);
-  }
-};
-
 module.exports = { db, initializeDatabase };
+//

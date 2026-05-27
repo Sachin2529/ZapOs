@@ -13,6 +13,7 @@ import {
   WifiOff,
   Users,
   Bot,
+  FlaskConical,
   LogOut
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -25,6 +26,7 @@ import LogoDark from './assets/brand/transparent-16-9-black.png';
 // Auth
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Login from './pages/Login';
+import SuperAdmin from './pages/SuperAdmin';
 
 // Pages
 import Home from './pages/Home';
@@ -32,26 +34,28 @@ import Inventory from './pages/Inventory';
 import Checkout from './pages/Checkout';
 import HistoryPage from './pages/History';
 import Analytics from './pages/Analytics';
+import StockItems from './pages/StockItems';
 import Customers from './pages/Customers';
 import SettingsPage from './pages/WhatsAppSettings';
 import AiChat from './pages/AiChat';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
-const ProtectedRoute = ({ children }) => {
+const ProtectedRoute = ({ children, roles }) => {
   const { role } = useAuth();
-  if (role !== 'owner') return <Navigate to="/" />;
+  if (roles && !roles.includes(role)) return <Navigate to="/" />;
   return children;
 };
 
 const Sidebar = ({ setOpen, whatsappStatus }) => {
   const location = useLocation();
-  const { role, logout } = useAuth();
+  const { role, user, logout } = useAuth();
 
   const allMenuItems = [
     { name: 'Dashboard', path: '/', icon: LayoutDashboard, roles: ['owner', 'employee'] },
     { name: 'Checkout POS', path: '/checkout', icon: ShoppingCart, roles: ['owner', 'employee'] },
     { name: 'Inventory', path: '/inventory', icon: Package, roles: ['owner', 'employee'] },
+    { name: 'Stock Items', path: '/stock-items', icon: FlaskConical, roles: ['owner'] },
     { name: 'Customers', path: '/customers', icon: Users, roles: ['owner'] },
     { name: 'Analytics', path: '/analytics', icon: TrendingUp, roles: ['owner'] },
     { name: 'History', path: '/history', icon: History, roles: ['owner'] },
@@ -107,27 +111,43 @@ const Sidebar = ({ setOpen, whatsappStatus }) => {
           <p className="text-[10px] text-muted-foreground">Scan QR in Settings</p>
         )}
 
-        {/* Role Badge */}
+        {/* User Info */}
         <div className="text-[10px] uppercase tracking-widest text-muted-foreground font-medium px-1">
-          {role === 'owner' ? '👑 Owner Mode' : '🛒 Employee Mode'}
+          {role === 'owner'
+            ? `👑 ${user?.name || 'Owner'}`
+            : `🛒 ${user?.name || 'Employee'}`}
         </div>
 
-        {/* Switch Role / Logout */}
+        {/* Logout */}
         <Button
           variant="ghost"
           size="sm"
           className="w-full justify-start gap-2 text-xs text-muted-foreground hover:text-destructive"
           onClick={() => { setOpen?.(false); logout(); }}
         >
-          <LogOut className="w-3.5 h-3.5" /> Switch Role
+          <LogOut className="w-3.5 h-3.5" /> Logout
         </Button>
       </div>
     </div>
   );
 };
+// Add this small component before AppContent
+const SuperAdminLogout = () => {
+  const { logout } = useAuth();
+  return (
+    <Button
+      variant="ghost"
+      size="sm"
+      className="gap-2 text-xs text-muted-foreground hover:text-destructive"
+      onClick={logout}
+    >
+      <LogOut className="w-3.5 h-3.5" /> Logout
+    </Button>
+  );
+};
 
 function AppContent() {
-  const { role } = useAuth();
+  const { role, user, loading } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [pendingOTP, setPendingOTP] = useState(null);
   const [whatsappStatus, setWhatsappStatus] = useState({ connected: false, hasQR: false });
@@ -202,9 +222,31 @@ function AppContent() {
     }
   };
 
-  // Show login screen if not authenticated
+  // Wait for localStorage to load
+  if (loading) return (
+    <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="text-muted-foreground text-sm animate-pulse">Loading...</div>
+    </div>
+  );
+
+  // Not logged in
   if (!role) return <Login />;
 
+  // Super Admin gets their own panel
+  // Super Admin gets their own panel
+if (role === 'superadmin') return (
+  <Router>
+    <div className="min-h-screen bg-background text-foreground font-sans">
+      <div className="border-b px-6 py-3 flex items-center justify-between bg-card">
+        <img src={LogoDark} className="h-7 w-auto" alt="" />
+        <SuperAdminLogout />  {/* ← just use the component directly */}
+      </div>
+      <SuperAdmin />
+      <Toaster closeButton position="top-right" richColors theme="light" />
+    </div>
+  </Router>
+);
+  // Owner or Employee
   return (
     <Router>
       <div className="flex h-screen bg-background text-foreground font-sans selection:bg-primary/30">
@@ -233,7 +275,7 @@ function AppContent() {
           <main className="flex-1 overflow-hidden flex flex-col bg-background">
             <Routes>
               <Route path="/ai-chat" element={
-                <ProtectedRoute><AiChat /></ProtectedRoute>
+                <ProtectedRoute roles={['owner']}><AiChat /></ProtectedRoute>
               } />
               <Route path="/*" element={
                 <div className="flex-1 overflow-auto p-4 md:p-6">
@@ -241,10 +283,21 @@ function AppContent() {
                     <Route path="/" element={<Home />} />
                     <Route path="/inventory" element={<Inventory />} />
                     <Route path="/checkout" element={<Checkout />} />
-                    <Route path="/customers" element={<ProtectedRoute><Customers /></ProtectedRoute>} />
-                    <Route path="/history" element={<ProtectedRoute><HistoryPage /></ProtectedRoute>} />
-                    <Route path="/analytics" element={<ProtectedRoute><Analytics /></ProtectedRoute>} />
-                    <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+                    <Route path="/stock-items" element={
+                      <ProtectedRoute roles={['owner']}><StockItems /></ProtectedRoute>
+                    } />
+                    <Route path="/customers" element={
+                      <ProtectedRoute roles={['owner']}><Customers /></ProtectedRoute>
+                    } />
+                    <Route path="/history" element={
+                      <ProtectedRoute roles={['owner']}><HistoryPage /></ProtectedRoute>
+                    } />
+                    <Route path="/analytics" element={
+                      <ProtectedRoute roles={['owner']}><Analytics /></ProtectedRoute>
+                    } />
+                    <Route path="/settings" element={
+                      <ProtectedRoute roles={['owner']}><SettingsPage /></ProtectedRoute>
+                    } />
                   </Routes>
                 </div>
               } />

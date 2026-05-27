@@ -26,10 +26,12 @@ import {
   AlertTriangle,
   ExternalLink,
 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const WhatsAppSettings = () => {
+  const { authFetch } = useAuth();
   const [status, setStatus] = useState({
     connected: false,
     hasQR: false,
@@ -61,7 +63,7 @@ const WhatsAppSettings = () => {
   // Check connection status
   const checkStatus = async () => {
     try {
-      const response = await fetch(`${API_BASE}/api/whatsapp/status`);
+      const response = await authFetch(`${API_BASE}/api/whatsapp/status`);
       const data = await response.json();
 
       if (data.success) {
@@ -84,7 +86,7 @@ const WhatsAppSettings = () => {
       setQrCode(null);
       addLog('Initiating WhatsApp connection...', 'info');
 
-      const response = await fetch(`${API_BASE}/api/whatsapp/connect`, {
+      const response = await authFetch(`${API_BASE}/api/whatsapp/connect`, {
         method: 'POST'
       });
 
@@ -116,7 +118,7 @@ const WhatsAppSettings = () => {
     qrPollRef.current = setInterval(async () => {
       try {
         // First check if connected
-        const statusRes = await fetch(`${API_BASE}/api/whatsapp/status`);
+        const statusRes = await authFetch(`${API_BASE}/api/whatsapp/status`);
         const statusData = await statusRes.json();
 
         if (statusData.success && statusData.data.connected) {
@@ -130,7 +132,7 @@ const WhatsAppSettings = () => {
         }
 
         // Then check for QR
-        const qrRes = await fetch(`${API_BASE}/api/whatsapp/qr`);
+        const qrRes = await authFetch(`${API_BASE}/api/whatsapp/qr`);
         const qrData = await qrRes.json();
 
         if (qrData.success && qrData.data?.qr) {
@@ -160,7 +162,7 @@ const WhatsAppSettings = () => {
     try {
       addLog('Disconnecting WhatsApp...', 'info');
 
-      const response = await fetch(`${API_BASE}/api/whatsapp/logout`, {
+      const response = await authFetch(`${API_BASE}/api/whatsapp/logout`, {
         method: 'POST'
       });
 
@@ -190,7 +192,7 @@ const WhatsAppSettings = () => {
       setSending(true);
       addLog(`Sending test message to ${testPhone}...`, 'info');
 
-      const response = await fetch(`${API_BASE}/api/whatsapp/send-test`, {
+      const response = await authFetch(`${API_BASE}/api/whatsapp/send-test`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -223,7 +225,7 @@ const WhatsAppSettings = () => {
   // Fetch owner settings (LID + phone)
   const fetchOwnerSettings = async () => {
     try {
-      const response = await fetch(`${API_BASE}/api/settings/owner-phone`);
+      const response = await authFetch(`${API_BASE}/api/settings/owner-phone`);
       const data = await response.json();
 
       if (data.success && data.data) {
@@ -250,7 +252,7 @@ const WhatsAppSettings = () => {
       setSavingOwner(true);
       addLog('Saving owner mobile...', 'info');
 
-      const response = await fetch(`${API_BASE}/api/settings/owner-phone`, {
+      const response = await authFetch(`${API_BASE}/api/settings/owner-phone`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -279,7 +281,7 @@ const WhatsAppSettings = () => {
   // Fetch pending OTP
   const fetchPendingOTP = async () => {
     try {
-      const response = await fetch(`${API_BASE}/api/settings/pending-otp`);
+      const response = await authFetch(`${API_BASE}/api/settings/pending-otp`);
       const data = await response.json();
 
       if (data.success && data.data.hasPending) {

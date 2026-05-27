@@ -3,10 +3,13 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { ShoppingCart, Package, TrendingUp, History, ArrowRight, Wallet, Activity } from 'lucide-react';
 import { Link } from 'react-router-dom';
+//
+import { useAuth } from '../context/AuthContext';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const Home = () => {
+  const { authFetch } = useAuth(); 
   const [stats, setStats] = useState({
     todaySales: 0,
     totalProducts: 0,
@@ -21,7 +24,7 @@ const Home = () => {
 
   const fetchSummary = async () => {
     try {
-      const res = await fetch(`${API_BASE}/api/reports/summary`);
+      const res = await authFetch(`${API_BASE}/api/reports/summary`);
       if (res.ok) {
         const json = await res.json();
         const data = json.data;

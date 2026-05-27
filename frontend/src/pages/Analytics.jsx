@@ -4,10 +4,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { toast } from 'sonner';
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from '@/components/ui/badge';
+import { useAuth } from '../context/AuthContext';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
 const Analytics = () => {
+  const { authFetch } = useAuth();
   const [monthlyData, setMonthlyData] = useState([]);
   const [topSelling, setTopSelling] = useState([]);
   const [summary, setSummary] = useState({});
@@ -21,9 +23,9 @@ const Analytics = () => {
     try {
       setIsLoading(true);
       const [monthlyRes, topRes, summaryRes] = await Promise.all([
-        fetch(`${API_BASE}/api/reports/monthly`),
-        fetch(`${API_BASE}/api/reports/top-selling`),
-        fetch(`${API_BASE}/api/reports/summary`)
+        authFetch(`${API_BASE}/api/reports/monthly`),
+        authFetch(`${API_BASE}/api/reports/top-selling`),
+        authFetch(`${API_BASE}/api/reports/summary`)
       ]);
 
       if (monthlyRes.ok) {
